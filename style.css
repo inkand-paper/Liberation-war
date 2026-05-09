@@ -1,0 +1,62 @@
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #003566, #0077b6);
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    color: white;
+}
+
+/* Featured card images */
+.card-img-top {
+    height: 180px;
+    object-fit: cover;
+}
+
+/* Gallery images */
+.gallery-item img {
+    height: 250px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.gallery-item img:hover {
+    transform: scale(1.03);
+}
+
+/* Image modal */
+.modal-img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* Footer */
+footer {
+    background: #003566;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Nav pills */
+.nav-pills .nav-link {
+    border: none;
+    background: none;
+    color: #003566;
+    font-weight: 500;
+}
+
+.nav-pills .nav-link.active {
+    background-color: #0077b6;
+    color: white;
+}
+
+/* Sections alternate bg */
+#documents, #gallery {
+    background-color: #f0f4f8 !important;
+}

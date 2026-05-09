@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liberation War Archive</title>
+
+    <!-- SEO -->
+    <meta name="description" content="Liberation War Archive Bangladesh 1971">
+    <meta name="keywords" content="Bangladesh Liberation War, Archive, 1971, Muktijoddha">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Liberation War Archive",
+        "url": "http://localhost"
+    }
+    </script>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background-color: #003566;">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">War Archive</a>
+
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#documents">Documents</a></li>
+                <li class="nav-item"><a class="nav-link" href="#interviews">Interviews</a></li>
+                <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HOME / HERO -->
+<section id="home" class="hero-section text-center py-5">
+    <div class="container py-4">
+        <h1 class="display-5 fw-bold">Liberation War Archive</h1>
+        <p class="lead">Preserving the history and memories of Bangladesh's Liberation War, 1971</p>
+    </div>
+</section>
+
+<!-- FEATURED HIGHLIGHTS -->
+<section class="container py-5">
+    <h2 class="text-center mb-4">Featured Highlights</h2>
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=400" class="card-img-top" alt="Document">
+                <div class="card-body">
+                    <span class="badge mb-2" style="background-color:#003566;">Document</span>
+                    <h5 class="card-title">Declaration of Independence</h5>
+                    <p class="card-text">Official proclamation of Bangladesh independence in 1971.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400" class="card-img-top" alt="Interview">
+                <div class="card-body">
+                    <span class="badge mb-2" style="background-color:#0077b6;">Interview</span>
+                    <h5 class="card-title">Freedom Fighter Story</h5>
+                    <p class="card-text">Testimonies from Liberation War survivors and heroes.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?w=400" class="card-img-top" alt="Gallery">
+                <div class="card-body">
+                    <span class="badge mb-2" style="background-color:#00b4d8;">Photograph</span>
+                    <h5 class="card-title">Historic Moments</h5>
+                    <p class="card-text">Rare images capturing key events and places.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- DOCUMENTS SECTION -->
+<section id="documents" class="bg-light py-5">
+    <div class="container">
+        <h2 class="text-center mb-4">Historical Documents</h2>
+
+        <!-- Dropdown Filters -->
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <select class="form-select" id="dateFilter" onchange="applyFilters()">
+                    <option value="all">Filter by Date</option>
+                    <option value="1971">1971</option>
+                    <option value="1972">1972</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <select class="form-select" id="relevanceFilter" onchange="applyFilters()">
+                    <option value="all">Filter by Relevance</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Category Pills -->
+        <ul class="nav nav-pills justify-content-center mb-4">
+            <li class="nav-item">
+                <button class="nav-link active" onclick="filterDocs('all', this)">All</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" onclick="filterDocs('declaration', this)">Declarations</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" onclick="filterDocs('treaty', this)">Treaties</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" onclick="filterDocs('correspondence', this)">Correspondence</button>
+            </li>
+        </ul>
+
+        <!-- Document Cards -->
+        <div class="row g-4" id="docList">
+
+            <div class="col-md-4 doc declaration" data-date="1971" data-relevance="high">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <span class="badge" style="background-color:#003566;">Declaration</span>
+                        <span class="badge bg-secondary">1971</span>
+                        <span class="badge bg-danger">High</span>
+                        <h5 class="mt-2">Declaration of Independence</h5>
+                        <p>Official proclamation of Bangladesh independence.</p>
+                        <button class="btn btn-sm text-white" style="background-color:#0077b6;" data-bs-toggle="modal" data-bs-target="#doc1">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 doc treaty" data-date="1971" data-relevance="medium">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <span class="badge" style="background-color:#00b4d8;">Treaty</span>
+                        <span class="badge bg-secondary">1971</span>
+                        <span class="badge bg-warning text-dark">Medium</span>
+                        <h5 class="mt-2">Indo-Bangladesh Treaty</h5>
+                        <p>Agreement supporting Bangladesh during the war.</p>
+                        <button class="btn btn-sm text-white" style="background-color:#0077b6;" data-bs-toggle="modal" data-bs-target="#doc2">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 doc correspondence" data-date="1971" data-relevance="medium">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <span class="badge bg-secondary">Correspondence</span>
+                        <span class="badge bg-secondary">1971</span>
+                        <span class="badge bg-warning text-dark">Medium</span>
+                        <h5 class="mt-2">Government Letter</h5>
+                        <p>Official communication between war officials.</p>
+                        <button class="btn btn-sm text-white" style="background-color:#0077b6;" data-bs-toggle="modal" data-bs-target="#doc3">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 doc declaration" data-date="1972" data-relevance="high">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <span class="badge" style="background-color:#003566;">Declaration</span>
+                        <span class="badge bg-secondary">1972</span>
+                        <span class="badge bg-danger">High</span>
+                        <h5 class="mt-2">Constitution of Bangladesh</h5>
+                        <p>The first constitution adopted after liberation.</p>
+                        <button class="btn btn-sm text-white" style="background-color:#0077b6;" data-bs-toggle="modal" data-bs-target="#doc4">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- DOCUMENT MODALS -->
+<div class="modal fade" id="doc1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color:#003566; color:white;">
+                <h5>Declaration of Independence</h5>
+                <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Date:</strong> March 26, 1971</p>
+                <p><strong>Description:</strong> Official declaration of Bangladesh independence proclaimed by Bangabandhu Sheikh Mujibur Rahman.</p>
+                <p><strong>Source:</strong> National Archives of Bangladesh</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="doc2">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color:#003566; color:white;">
+                <h5>Indo-Bangladesh Treaty</h5>
+                <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Date:</strong> August 1971</p>
+                <p><strong>Description:</strong> Treaty of Peace, Friendship and Cooperation between India and Bangladesh during the war.</p>
+                <p><strong>Source:</strong> Government Records</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="doc3">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color:#003566; color:white;">
+                <h5>Government Letter</h5>
+                <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Date:</strong> April 1971</p>
+                <p><strong>Description:</strong> Official communication between provisional government leaders regarding war strategy.</p>
+                <p><strong>Source:</strong> Liberation War Archives</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="doc4">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color:#003566; color:white;">
+                <h5>Constitution of Bangladesh</h5>
+                <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Date:</strong> November 4, 1972</p>
+                <p><strong>Description:</strong> The first constitution of the People's Republic of Bangladesh, adopted by the Constituent Assembly.</p>
+                <p><strong>Source:</strong> Bangladesh Parliament Archives</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- INTERVIEWS SECTION -->
+<section id="interviews" class="container py-5">
+    <h2 class="text-center mb-4">Interviews</h2>
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Abdul Karim</h5>
+                    <p><strong>Role:</strong> Freedom Fighter</p>
+                    <p><strong>Background:</strong> Participated in frontline battles during 1971.</p>
+                    <p><strong>Summary:</strong> Shares experiences of resistance and victory.</p>
+                    <audio controls class="w-100">
+                        <source src="src/aud.mp3" type="audio/mp3">
+                        Your browser does not support audio.
+                    </audio>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Rahima Begum</h5>
+                    <p><strong>Role:</strong> War Survivor</p>
+                    <p><strong>Background:</strong> Lived in a war-affected village during 1971.</p>
+                    <p><strong>Summary:</strong> Describes hardships faced by civilians during the war.</p>
+                    <div class="ratio ratio-16x9">
+                        <iframe src="https://www.youtube.com/embed/3Dgi0el8hdk" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Shafiq Ahmed</h5>
+                    <p><strong>Role:</strong> Medical Volunteer</p>
+                    <p><strong>Background:</strong> Assisted injured freedom fighters throughout the war.</p>
+                    <p><strong>Summary:</strong> Talks about emergency medical support during the war.</p>
+                    <audio controls class="w-100">
+                        <source src="src/aud.mp3" type="audio/mp3">
+                        Your browser does not support audio.
+                    </audio>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- GALLERY SECTION -->
+<section id="gallery" class="bg-light py-5">
+    <div class="container">
+        <h2 class="text-center mb-4">Photograph Gallery</h2>
+
+        <!-- Gallery Filter Pills -->
+        <ul class="nav nav-pills justify-content-center mb-4">
+            <li class="nav-item">
+                <button class="nav-link active" onclick="filterGallery('all', this)">All</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" onclick="filterGallery('events', this)">Events</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" onclick="filterGallery('locations', this)">Locations</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" onclick="filterGallery('themes', this)">Themes</button>
+            </li>
+        </ul>
+
+        <!-- Gallery Grid -->
+        <div class="row g-4" id="galleryList">
+
+            <div class="col-md-4 gallery-item events">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1549887534-3ec93abae376?w=400" class="card-img-top gallery-img" alt="Event" onclick="showImage(this.src)">
+                    <div class="card-body">
+                        <p class="mb-0">Victory moment during Liberation War.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 gallery-item locations">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400" class="card-img-top gallery-img" alt="Location" onclick="showImage(this.src)">
+                    <div class="card-body">
+                        <p class="mb-0">War-affected village in rural Bangladesh.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 gallery-item themes">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?w=400" class="card-img-top gallery-img" alt="Theme" onclick="showImage(this.src)">
+                    <div class="card-body">
+                        <p class="mb-0">Unity among freedom fighters.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 gallery-item events">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=400" class="card-img-top gallery-img" alt="Event" onclick="showImage(this.src)">
+                    <div class="card-body">
+                        <p class="mb-0">Historical documents from the war period.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 gallery-item locations">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400" class="card-img-top gallery-img" alt="Location" onclick="showImage(this.src)">
+                    <div class="card-body">
+                        <p class="mb-0">Portrait of a liberation war hero.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 gallery-item themes">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1585155784229-aff921ccfa12?w=400" class="card-img-top gallery-img" alt="Theme" onclick="showImage(this.src)">
+                    <div class="card-body">
+                        <p class="mb-0">Symbol of resilience and freedom.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- IMAGE MODAL -->
+<div class="modal fade" id="imgModal">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color:#003566; color:white;">
+                <h5 class="modal-title">Image Preview</h5>
+                <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="modalImg" class="img-fluid rounded" alt="Preview">
+                <div class="mt-3">
+                    <a id="downloadBtn" class="btn text-white" style="background-color:#0077b6;" download="image.jpg">Download Image</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="container py-5">
+    <h2 class="text-center mb-4">Contact</h2>
+    <div class="row">
+
+        <div class="col-md-7">
+            <form id="contactForm" novalidate>
+                <input class="form-control mb-2" id="nameInput" placeholder="Name" required>
+                <input class="form-control mb-2" id="emailInput" type="email" placeholder="Email" required>
+                <input class="form-control mb-2" id="subjectInput" placeholder="Subject" required>
+                <textarea class="form-control mb-2" id="msgInput" placeholder="Message" rows="4"></textarea>
+                <input type="file" class="form-control mb-2" id="fileInput">
+                <button class="btn text-white" style="background-color:#003566;" type="button" onclick="submitForm()">Submit</button>
+                <div id="formMsg" class="mt-2"></div>
+            </form>
+        </div>
+
+        <div class="col-md-5 mt-4 mt-md-0">
+            <h5>Contact Info</h5>
+            <p><strong>Email:</strong> archive@warbd.org</p>
+            <p><strong>Phone:</strong> +880 1234 567890</p>
+            <p><strong>Address:</strong> Dhaka, Bangladesh</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p class="mb-0">© 2024 Liberation War Archive — Dhaka, Bangladesh</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="index.js"></script>
+
+</body>
+</html>
