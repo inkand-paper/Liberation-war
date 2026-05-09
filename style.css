@@ -1,8 +1,8 @@
 body {
-    font-family: Arial, sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
 }
 
-/* Hero Section */
 .hero-section {
     background: linear-gradient(135deg, #003566, #0077b6);
     min-height: 280px;
@@ -11,52 +11,43 @@ body {
     color: white;
 }
 
-/* Featured card images */
-.card-img-top {
-    height: 180px;
-    object-fit: cover;
+/* Gallery Zoom Logic */
+.gallery-item {
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
-/* Gallery images */
 .gallery-item img {
     height: 250px;
+    width: 100%;
     object-fit: cover;
     cursor: pointer;
-    transition: 0.3s;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.gallery-item img:hover {
-    transform: scale(1.03);
+.gallery-item:hover img {
+    transform: scale(1.1); /* Pronounced hover zoom */
 }
 
-/* Image modal */
-.modal-img {
-    width: 100%;
-    border-radius: 10px;
+/* Modal Styling */
+#modalImg {
+    max-height: 75vh;
+    border-radius: 5px;
+    cursor: zoom-in;
+    transition: transform 0.3s ease;
 }
 
-/* Footer */
 footer {
     background: #003566;
     color: white;
-    text-align: center;
     padding: 20px;
 }
 
-/* Nav pills */
 .nav-pills .nav-link {
-    border: none;
-    background: none;
     color: #003566;
-    font-weight: 500;
 }
 
 .nav-pills .nav-link.active {
     background-color: #0077b6;
-    color: white;
-}
-
-/* Sections alternate bg */
-#documents, #gallery {
-    background-color: #f0f4f8 !important;
 }
